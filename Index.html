@@ -1,0 +1,23 @@
+// Fetch and display research
+async function loadResearch() {
+  const res = await fetch("http://localhost:5000/api/research");
+  const data = await res.json();
+  console.log("Research projects:", data);
+}
+
+// Add new research
+async function addResearch() {
+  const newResearch = {
+    title: "NeuroMicrobial Network",
+    field: "Microbiology & Neuroscience",
+    description: "Studying cross-talk between brain and microbes.",
+    authors: ["Team Aseemasian"]
+  };
+
+  await fetch("http://localhost:5000/api/research", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(newResearch)
+  });
+  loadResearch();
+}
