@@ -1,23 +1,22 @@
-// Fetch and display research
-async function loadResearch() {
-  const res = await fetch("http://localhost:5000/api/research");
-  const data = await res.json();
-  console.log("Research projects:", data);
-}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aseemasian Search Lab</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Aseemasian Search Lab 🔬</h1>
+    <form id="searchForm">
+      <input type="text" id="query" placeholder="Search the universe..." required />
+      <button type="submit">Search</button>
+    </form>
 
-// Add new research
-async function addResearch() {
-  const newResearch = {
-    title: "NeuroMicrobial Network",
-    field: "Microbiology & Neuroscience",
-    description: "Studying cross-talk between brain and microbes.",
-    authors: ["Team Aseemasian"]
-  };
-
-  await fetch("http://localhost:5000/api/research", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(newResearch)
-  });
-  loadResearch();
-}
+    <div id="summary"></div>
+    <div id="results"></div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
