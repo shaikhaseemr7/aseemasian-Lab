@@ -1,0 +1,42 @@
+{
+  "name": "aseemasian-research-automation",
+  "version": "1.0.0",
+  "description": "Automated workflow for collecting and summarizing microbiology and AI research papers",
+  "type": "module",
+  "main": "Server.js",
+  "scripts": {
+    "start": "node Server.js",
+    "automation": "node automation/main.js",
+    "test-workflow": "node automation/test-workflow.js",
+    "test-arxiv": "node automation/arxivCollector.js",
+    "test-ai": "node automation/aiSummarizer.js",
+    "test-sheets": "node automation/googleSheetsIntegration.js",
+    "test-notion": "node automation/notionIntegration.js"
+  },
+  "keywords": [
+    "research",
+    "automation",
+    "ai",
+    "microbiology",
+    "arxiv",
+    "google-sheets",
+    "notion"
+  ],
+  "author": "Aseemasian Lab",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "node-fetch": "^3.3.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "mongoose": "^8.0.3",
+    "axios": "^1.6.2",
+    "node-cron": "^3.0.3",
+    "google-spreadsheet": "^4.1.1",
+    "@notionhq/client": "^2.2.14",
+    "xml2js": "^0.6.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}
