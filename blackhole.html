@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Black Hole - Einstein's General Relativity</title>
+  <link rel="stylesheet" href="blackhole.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Black Hole Visualization</h1>
+    <p class="subtitle">Based on Einstein's Theory of General Relativity</p>
+    
+    <div class="canvas-container">
+      <canvas id="blackholeCanvas"></canvas>
+    </div>
+    
+    <div class="controls">
+      <div class="control-group">
+        <label for="massSlider">Black Hole Mass (Solar Masses):</label>
+        <input type="range" id="massSlider" min="1" max="100" value="10" step="1" />
+        <span id="massValue">10</span>
+      </div>
+      
+      <div class="control-group">
+        <label for="rotationX">Rotation X:</label>
+        <input type="range" id="rotationX" min="0" max="360" value="45" step="1" />
+        <span id="rotationXValue">45°</span>
+      </div>
+      
+      <div class="control-group">
+        <label for="rotationY">Rotation Y:</label>
+        <input type="range" id="rotationY" min="0" max="360" value="0" step="1" />
+        <span id="rotationYValue">0°</span>
+      </div>
+      
+      <div class="control-group">
+        <label for="diskBrightness">Accretion Disk Brightness:</label>
+        <input type="range" id="diskBrightness" min="0" max="100" value="80" step="1" />
+        <span id="diskBrightnessValue">80%</span>
+      </div>
+      
+      <div class="control-group">
+        <label for="resolution">Ray Tracing Quality:</label>
+        <select id="resolution">
+          <option value="1">Low (Fast)</option>
+          <option value="2" selected>Medium</option>
+          <option value="3">High (Slow)</option>
+        </select>
+      </div>
+      
+      <button id="resetBtn">Reset View</button>
+    </div>
+    
+    <div class="info-panel">
+      <h3>Physics Information</h3>
+      <div class="info-item">
+        <strong>Schwarzschild Radius:</strong> <span id="schwarzschildRadius">-</span> km
+      </div>
+      <div class="info-item">
+        <strong>Event Horizon:</strong> <span id="eventHorizon">-</span> km
+      </div>
+      <div class="info-item">
+        <strong>Photon Sphere:</strong> <span id="photonSphere">-</span> km
+      </div>
+      <div class="info-item">
+        <strong>Innermost Stable Orbit:</strong> <span id="isco">-</span> km
+      </div>
+    </div>
+    
+    <div class="description">
+      <h3>About This Visualization</h3>
+      <p>
+        This visualization implements Einstein's General Relativity equations to simulate 
+        a Schwarzschild black hole. The rendering uses ray tracing to calculate photon 
+        trajectories in curved spacetime according to the geodesic equations.
+      </p>
+      <p>
+        <strong>Key Features:</strong>
+      </p>
+      <ul>
+        <li><strong>Event Horizon:</strong> The black sphere where escape velocity equals the speed of light</li>
+        <li><strong>Photon Sphere:</strong> At 1.5× Schwarzschild radius, where light orbits the black hole</li>
+        <li><strong>Gravitational Lensing:</strong> Light bending around the massive object</li>
+        <li><strong>Accretion Disk:</strong> Hot matter spiraling into the black hole with Doppler shifting</li>
+        <li><strong>Gravitational Redshift:</strong> Light losing energy as it escapes the gravitational well</li>
+      </ul>
+    </div>
+  </div>
+  
+  <script src="blackhole.js"></script>
+</body>
+</html>

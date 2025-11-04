@@ -1,0 +1,237 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+  color: #e0e0e0;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+h1 {
+  text-align: center;
+  font-size: 2.5em;
+  margin-bottom: 10px;
+  background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 1.1em;
+  color: #a0a0a0;
+  margin-bottom: 30px;
+}
+
+.canvas-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30px;
+  background: #000;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+#blackholeCanvas {
+  border: 2px solid #333;
+  border-radius: 5px;
+  max-width: 100%;
+  height: auto;
+}
+
+.controls {
+  background: rgba(30, 30, 50, 0.8);
+  padding: 25px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.control-group {
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.control-group label {
+  font-weight: 600;
+  min-width: 200px;
+  color: #b0b0b0;
+}
+
+.control-group input[type="range"] {
+  flex: 1;
+  min-width: 200px;
+  height: 6px;
+  background: linear-gradient(to right, #667eea, #764ba2);
+  border-radius: 5px;
+  outline: none;
+  -webkit-appearance: none;
+}
+
+.control-group input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  background: #fff;
+  cursor: pointer;
+  border-radius: 50%;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.control-group input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  background: #fff;
+  cursor: pointer;
+  border-radius: 50%;
+  border: none;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.control-group select {
+  padding: 8px 15px;
+  background: rgba(50, 50, 70, 0.8);
+  color: #e0e0e0;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 5px;
+  font-size: 1em;
+  cursor: pointer;
+  outline: none;
+}
+
+.control-group select:hover {
+  background: rgba(60, 60, 80, 0.9);
+}
+
+.control-group span {
+  min-width: 60px;
+  font-weight: bold;
+  color: #667eea;
+}
+
+#resetBtn {
+  padding: 12px 30px;
+  background: linear-gradient(45deg, #667eea, #764ba2);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  font-size: 1em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+#resetBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+#resetBtn:active {
+  transform: translateY(0);
+}
+
+.info-panel {
+  background: rgba(30, 30, 50, 0.8);
+  padding: 25px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.info-panel h3 {
+  margin-bottom: 15px;
+  color: #667eea;
+  font-size: 1.3em;
+}
+
+.info-item {
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  justify-content: space-between;
+}
+
+.info-item:last-child {
+  border-bottom: none;
+}
+
+.info-item strong {
+  color: #a0a0a0;
+}
+
+.info-item span {
+  color: #667eea;
+  font-weight: bold;
+}
+
+.description {
+  background: rgba(30, 30, 50, 0.8);
+  padding: 25px;
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  line-height: 1.6;
+}
+
+.description h3 {
+  margin-bottom: 15px;
+  color: #667eea;
+  font-size: 1.3em;
+}
+
+.description p {
+  margin-bottom: 15px;
+  color: #b0b0b0;
+}
+
+.description ul {
+  margin-left: 20px;
+  margin-bottom: 15px;
+}
+
+.description li {
+  margin-bottom: 10px;
+  color: #b0b0b0;
+}
+
+.description strong {
+  color: #e0e0e0;
+}
+
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2em;
+  }
+  
+  .control-group {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .control-group label {
+    min-width: auto;
+  }
+  
+  .control-group input[type="range"] {
+    width: 100%;
+  }
+}
